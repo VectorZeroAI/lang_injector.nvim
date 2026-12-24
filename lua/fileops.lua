@@ -3,10 +3,13 @@ local M = {}
 require("types")
 
 local FILENAME = ".lang_injections.json"
+local function path()
+	return vim.loop.cwd() .. FILENAME
+end
 
 ---@return PatternJson[]
 function M.load()
-	local path = vim.loop.cwd() .. FILENAME
+	local path = path()
 	local f = io.open(path, "r")
 	if not f then
 		return {}
@@ -24,6 +27,14 @@ function M.load()
 end
 
 ---@param patterns PatternJson[]
-function M.save(patterns) end
+function M.save(patterns)
+	local f = io.open(path())
+	if not f then
+		vim.notify("lang-injections: cannot write " .. M.path(), vim.log.levels.ERROR)
+		return
+	end
+	f:write(vim.json.encode(patterns))
+	f:close()
+end
 
 return M
