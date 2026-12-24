@@ -1,0 +1,10 @@
+[
+    {
+        "name": "name",
+        "filetype": "filetype", // or "ALL" for all
+        "treesitter_query": "string", // optional, takes priority over regex
+        "regex": "regex", // optional
+        "language": "language", // for regex required
+        "doc": "documentation of why you did this" // optional
+    }
+]
