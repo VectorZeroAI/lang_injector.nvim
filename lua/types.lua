@@ -12,5 +12,18 @@
 ---
 ---@class LangInjectorOptionsType
 ---@field nil nil
+---
+---@class TreesitterPatternJson
+---@field treesitter_query string
+---@field name string
+---@field filetype string
+---@field doc string|nil
+---
+---@class RegexPatternJson
+---@field name string
+---@field filetype string
+---@field regex string|nil
+---@field language string|nil
+---@field doc string|nil
 
 return {}
