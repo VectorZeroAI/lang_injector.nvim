@@ -9,8 +9,7 @@ end
 
 ---@return PatternJson[]
 function M.load()
-	local path = path()
-	local f = io.open(path, "r")
+	local f = io.open(path(), "r")
 	if not f then
 		return {}
 	end
